@@ -7,12 +7,11 @@ The _following examples_ are given to understand how you should call the functio
 
    1.1 Without Authorization token: (usually public endpoint)
        String tinkProvidersUrl = 'https://api.tink.se/api/v1/providers/GB'
-       HttpExternal.sendAuthenticatedGetRequest(tinkProvidersUrl, null, null)
+       HttpExternal.sendAuthenticatedGetRequest(tinkProvidersUrl, null)
    1.2 With Authorization token: (usually protected endpoint)
        String tinkAccountsUrl = 'https://api.tink.com/api/v1/accounts/list'
        String accessToken = 'yourStringToken'
-       String authType = "Bearer"  // it can be Bearer or Basic
-       HttpExternal.sendAuthenticatedGetRequest(tinkAccountsUrl, accessToken, authType)
+       HttpExternal.sendGetRequest(tinkAccountsUrl, accessToken)
      
 2. to use *HttpPOST*:
 
@@ -22,7 +21,8 @@ The _following examples_ are given to understand how you should call the functio
                                 "&client_secret=${yourClientSecret}" +
                                 "&grant_type=authorization_code" +
                                 "&code=${theAuthCode}"
-       HttpExternal.sendFormEncodedPostRequest(tinkAuthenticationUrl, urlParameters)
+       String accessToken = 'yourStringToken'
+       HttpExternal.sendFormEncodedPostRequest(tinkAuthenticationUrl, urlParameters, accessToken)
       
    2.2 type -> JSON body:
        def tinkAccId = 'someBankAccountId'
@@ -40,9 +40,8 @@ The _following examples_ are given to understand how you should call the functio
        }
        String tinkFilterTransactionUrl = 'https://api.tink.com/api/v1/search'
        String jsonBody = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(searchFilter))
-       String authType = "Bearer"  // it can be Bearer or Basic
        String accessToken = 'yourStringToken'
-       HttpExternal.sendJsonPostRequest(tinkFilterTransactionUrl, accessToken, jsonBody, authType)
+       HttpExternal.sendJsonPostRequest(tinkFilterTransactionUrl, accessToken, jsonBody)
  
 3.  *Response*:
 
